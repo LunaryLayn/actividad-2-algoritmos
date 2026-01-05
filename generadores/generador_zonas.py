@@ -112,7 +112,7 @@ def generar_instancia(n_destinos: int, semilla: int = 11,
         "vertices": vertices,
         "zonas_no_fly": zonas_no_fly,
         "parametros": {
-            "bateria_maxima": 100.0,
+            "bateria_maxima": 500.0,
             "umbral_riesgo": 15.0,
             "consumo_por_distancia": 1.0
         }
@@ -164,7 +164,7 @@ def main():
     os.makedirs("instancias", exist_ok=True)
     os.makedirs("mapas", exist_ok=True)
 
-    instancia = generar_instancia(n_destinos=5, semilla=46)
+    instancia = generar_instancia(n_destinos=25, semilla=45)
 
     ruta_json = os.path.join("instancias", f"{instancia['nombre']}.json")
     with open(ruta_json, "w", encoding="utf-8") as f:
@@ -173,7 +173,7 @@ def main():
     ruta_png = os.path.join("mapas", f"{instancia['nombre']}.png")
     dibujar_instancia(instancia, ruta_png)
 
-    print("OK: mapa con nodos y zonas no-fly (sin colisiones) generado")
+    print("OK: mapa con nodos y zonas no-fly")
 
 
 if __name__ == "__main__":

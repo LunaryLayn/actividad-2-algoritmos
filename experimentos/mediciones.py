@@ -109,11 +109,21 @@ def ejecutar_benchmark():
         resultados[nombre_instancia] = {}
 
         for alg, func in ALGORITMOS.items():
+
+            # Calcular número de destinos
+            n_destinos = len([v for v in instancia["vertices"] if v["tipo"] == "destino"])
+
+            # Limitar Branch & Bound solo a N=10
+            if alg == "exact_bb" and n_destinos != 10:
+                print(f"Algoritmo exact_bb omitido para N={n_destinos}\n")
+                continue
+
             resultados[nombre_instancia][alg] = medir_algoritmo(
                 func,
                 alg,
                 instancia
             )
+
 
     print("Fin benchmark\n")
     return resultados
